@@ -1,0 +1,401 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+@import '@xyflow/react/dist/style.css';
+
+:root {
+  --color-base: #f9fafb;
+  --color-panel: #ffffff;
+  --color-primary: #4f46e5;
+  --color-text: #111827;
+  --color-text-muted: #4b5563;
+  --color-border: #e5e7eb;
+  --color-card-bg: #ffffff;
+  --font-sans: 'Outfit', 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+[data-theme='dark'] {
+  --color-base: #0f0c20;
+  --color-panel: #1a133a;
+  --color-primary: #8b5cf6;
+  --color-text: #ffffff;
+  --color-text-muted: #c8d5e1;
+  --color-border: rgba(255, 255, 255, 0.15);
+  --color-card-bg: rgba(255, 255, 255, 0.06);
+}
+
+@theme {
+  --color-base: var(--color-base);
+  --color-panel: var(--color-panel);
+  --color-primary: var(--color-primary);
+  --color-text-main: var(--color-text);
+  --color-text-muted: var(--color-text-muted);
+  --color-border-main: var(--color-border);
+  --color-card: var(--color-card-bg);
+  --font-sans: var(--font-sans);
+}
+
+body {
+  background-color: var(--color-base);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  margin: 0;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+[data-theme='dark'] body {
+  background-color: #0f0c20 !important;
+  background-image: 
+    radial-gradient(circle at 10% 20%, rgba(99, 102, 241, 0.15) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(139, 92, 246, 0.15) 0%, transparent 40%),
+    radial-gradient(circle at 50% 50%, rgba(236, 72, 153, 0.04) 0%, transparent 50%) !important;
+  background-attachment: fixed !important;
+  background-size: cover !important;
+  color: #ffffff !important;
+}
+
+/* Custom scrollbar for dark mode */
+[data-theme='dark'] ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+[data-theme='dark'] ::-webkit-scrollbar-track {
+  background: #0f0c20;
+}
+
+[data-theme='dark'] ::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+}
+
+[data-theme='dark'] ::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* React Flow custom node styles */
+.react-flow__node-custom {
+  background: var(--color-primary);
+  color: black;
+  font-weight: 500;
+  font-size: 14px;
+  padding: 10px 16px;
+  border-radius: 4px;
+  border: 1px solid rgba(0,0,0,0.1);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
+  width: 250px;
+}
+
+.react-flow__handle {
+  background-color: transparent !important;
+  border: none !important;
+}
+
+/* Fix React Flow Controls on dark background */
+[data-theme='dark'] .react-flow__controls button {
+  background: rgba(255, 255, 255, 0.1) !important;
+  fill: #ffffff !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+[data-theme='dark'] .react-flow__controls button:hover {
+  background: rgba(255, 255, 255, 0.2) !important;
+}
+
+/* Global Glassmorphism Color Palette Overrides - Only active in data-theme='dark' */
+
+/* 1. White backgrounds become dark glass panels */
+[data-theme='dark'] .bg-white, 
+[data-theme='dark'] .bg-white\/80, 
+[data-theme='dark'] .bg-white\/90 {
+  background-color: rgba(255, 255, 255, 0.06) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Sticky headers/navbars need slightly darker opacity for readability */
+[data-theme='dark'] nav.sticky, 
+[data-theme='dark'] nav.fixed {
+  background-color: rgba(15, 12, 32, 0.8) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+/* 2. Page body / outer backgrounds (like bg-gray-50) become transparent so the body gradient is visible */
+[data-theme='dark'] .bg-gray-50 {
+  background-color: transparent !important;
+}
+
+/* 3. Outer sections/sub-sections (like bg-gray-100 or inputs) become slightly darker glass */
+[data-theme='dark'] .bg-gray-100, 
+[data-theme='dark'] .bg-gray-200 {
+  background-color: rgba(255, 255, 255, 0.03) !important;
+}
+
+/* 4. Text Overrides: Primary White & Secondary Gray-Blue */
+[data-theme='dark'] .text-gray-900, 
+[data-theme='dark'] .text-gray-800, 
+[data-theme='dark'] .text-slate-900, 
+[data-theme='dark'] .text-slate-800, 
+[data-theme='dark'] h1, 
+[data-theme='dark'] h2, 
+[data-theme='dark'] h3, 
+[data-theme='dark'] h4, 
+[data-theme='dark'] h5, 
+[data-theme='dark'] h6 {
+  color: #ffffff !important;
+}
+
+[data-theme='dark'] .text-gray-700, 
+[data-theme='dark'] .text-gray-600, 
+[data-theme='dark'] .text-gray-500, 
+[data-theme='dark'] .text-gray-400, 
+[data-theme='dark'] .text-slate-700, 
+[data-theme='dark'] .text-slate-600, 
+[data-theme='dark'] .text-slate-500 {
+  color: #c8d5e1 !important;
+}
+
+/* 5. Borders: Thin Glass Lines */
+[data-theme='dark'] .border-gray-50, 
+[data-theme='dark'] .border-gray-100, 
+[data-theme='dark'] .border-gray-200, 
+[data-theme='dark'] .border-gray-300, 
+[data-theme='dark'] .border-slate-100, 
+[data-theme='dark'] .border-slate-200 {
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+[data-theme='dark'] .divide-gray-50 > :not([hidden]) ~ :not([hidden]),
+[data-theme='dark'] .divide-gray-100 > :not([hidden]) ~ :not([hidden]),
+[data-theme='dark'] .divide-gray-200 > :not([hidden]) ~ :not([hidden]) {
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* 6. Brand Theme/Active State Mapping to Indigo/Purple Neon Colors */
+/* Indigo / Brand colors */
+[data-theme='dark'] .bg-indigo-600, 
+[data-theme='dark'] .bg-indigo-700 {
+  background-color: #8b5cf6 !important; /* Purple 1 */
+  color: #ffffff !important;
+}
+[data-theme='dark'] .hover\:bg-indigo-700:hover, 
+[data-theme='dark'] .hover\:bg-indigo-800:hover {
+  background-color: #a78bfa !important; /* Purple 2 */
+}
+[data-theme='dark'] .text-indigo-600, 
+[data-theme='dark'] .text-indigo-700, 
+[data-theme='dark'] .text-indigo-800 {
+  color: #a78bfa !important; /* Neon purple */
+}
+[data-theme='dark'] .bg-indigo-50, 
+[data-theme='dark'] .bg-indigo-100\/50, 
+[data-theme='dark'] .bg-indigo-50\/30 {
+  background-color: rgba(139, 92, 246, 0.15) !important;
+  color: #a78bfa !important;
+  border-color: rgba(139, 92, 246, 0.3) !important;
+}
+[data-theme='dark'] .border-indigo-100, 
+[data-theme='dark'] .border-indigo-200, 
+[data-theme='dark'] .border-indigo-300, 
+[data-theme='dark'] .focus\:border-indigo-500\/50:focus {
+  border-color: rgba(139, 92, 246, 0.4) !important;
+}
+[data-theme='dark'] .shadow-indigo-100, 
+[data-theme='dark'] .shadow-indigo-200 {
+  box-shadow: 0 10px 30px -10px rgba(139, 92, 246, 0.3) !important;
+}
+
+/* Purple / Secondary colors */
+[data-theme='dark'] .bg-purple-600, 
+[data-theme='dark'] .bg-purple-700 {
+  background-color: #a78bfa !important;
+  color: #ffffff !important;
+}
+[data-theme='dark'] .text-purple-600, 
+[data-theme='dark'] .text-purple-700 {
+  color: #a78bfa !important;
+}
+[data-theme='dark'] .bg-purple-50, 
+[data-theme='dark'] .bg-purple-100 {
+  background-color: rgba(167, 139, 250, 0.15) !important;
+  color: #a78bfa !important;
+}
+
+/* Pink brand gradient */
+[data-theme='dark'] .from-indigo-600 {
+  --tw-gradient-from: #8b5cf6 !important;
+}
+[data-theme='dark'] .to-purple-600 {
+  --tw-gradient-to: #ec4899 !important;
+}
+
+/* 7. Statuses & Badges: Green/Success, Amber/Warning */
+[data-theme='dark'] .bg-green-50, 
+[data-theme='dark'] .bg-green-100, 
+[data-theme='dark'] .bg-green-500\/10 {
+  background-color: rgba(34, 197, 94, 0.15) !important;
+  color: #22c55e !important;
+  border-color: rgba(34, 197, 94, 0.3) !important;
+}
+[data-theme='dark'] .text-green-700, 
+[data-theme='dark'] .text-green-600 {
+  color: #22c55e !important;
+}
+[data-theme='dark'] .border-green-100, 
+[data-theme='dark'] .border-green-200 {
+  border-color: rgba(34, 197, 94, 0.3) !important;
+}
+
+[data-theme='dark'] .bg-amber-50, 
+[data-theme='dark'] .bg-amber-100 {
+  background-color: rgba(245, 158, 11, 0.15) !important;
+  color: #f59e0b !important;
+  border-color: rgba(245, 158, 11, 0.3) !important;
+}
+[data-theme='dark'] .text-amber-700, 
+[data-theme='dark'] .text-amber-600 {
+  color: #f59e0b !important;
+}
+
+[data-theme='dark'] .bg-blue-50, 
+[data-theme='dark'] .bg-blue-100 {
+  background-color: rgba(59, 130, 246, 0.15) !important;
+  color: #3b82f6 !important;
+}
+[data-theme='dark'] .text-blue-600, 
+[data-theme='dark'] .text-blue-500 {
+  color: #3b82f6 !important;
+}
+
+/* 8. Forms & Inputs inside the App */
+[data-theme='dark'] input, 
+[data-theme='dark'] select, 
+[data-theme='dark'] textarea {
+  background-color: rgba(255, 255, 255, 0.05) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 12px;
+}
+[data-theme='dark'] input:focus, 
+[data-theme='dark'] select:focus, 
+[data-theme='dark'] textarea:focus {
+  border-color: #8b5cf6 !important;
+  box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.2) !important;
+  background-color: rgba(255, 255, 255, 0.08) !important;
+}
+[data-theme='dark'] option {
+  background-color: #1a133a !important;
+  color: #ffffff !important;
+}
+
+/* 9. Dropdown menus and hover transitions */
+[data-theme='dark'] [class*="group-hover/live"], 
+[data-theme='dark'] [class*="group-hover"] {
+  background-color: rgba(26, 19, 58, 0.95) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  backdrop-filter: blur(25px) !important;
+  -webkit-backdrop-filter: blur(25px) !important;
+}
+
+/* 10. PROTECT Resume Preview Page so the document looks standard white */
+#resume-preview, #resume-preview * {
+  background-color: #ffffff !important;
+  color: #111827 !important;
+  border-color: #e5e7eb !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* 11. Overrides for pages with hardcoded black/dark-gray wrapper backgrounds */
+[data-theme='dark'] .min-h-screen.bg-\[\#0a0a0a\], 
+[data-theme='dark'] .min-h-screen.bg-black, 
+[data-theme='dark'] .bg-black {
+  background-color: transparent !important;
+}
+
+/* Make inner cards with hardcoded dark backgrounds glassmorphic */
+[data-theme='dark'] .bg-\[\#0c0c0c\], 
+[data-theme='dark'] .bg-\[\#0a0a0a\], 
+[data-theme='dark'] .bg-\[\#111\], 
+[data-theme='dark'] .bg-\[\#1a1a1a\], 
+[data-theme='dark'] .bg-\[\#151515\], 
+[data-theme='dark'] .hover\:bg-\[\#111\]:hover, 
+[data-theme='dark'] .hover\:bg-\[\#151515\]:hover {
+  background-color: rgba(255, 255, 255, 0.06) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Custom mapping for borders and text in dark pages */
+[data-theme='dark'] .border-\[\#1f1f1f\], 
+[data-theme='dark'] .border-\[\#222\], 
+[data-theme='dark'] .border-\[\#333\] {
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+[data-theme='dark'] .text-\[\#888\], 
+[data-theme='dark'] .text-\[\#555\], 
+[data-theme='dark'] .text-\[\#aaa\], 
+[data-theme='dark'] .text-\[\#666\], 
+[data-theme='dark'] .text-\[\#444\], 
+[data-theme='dark'] .text-\[\#333\] {
+  color: #c8d5e1 !important;
+}
+
+/* 12. Custom styling for Roadmap Flow Nodes to restore original yellow/grey look and bypass dark theme overrides */
+.roadmap-node-main {
+  background-color: #facc15 !important;
+  color: #111827 !important;
+  border-color: #111827 !important;
+  box-shadow: 4px 4px 0px 0px rgba(0, 0, 0, 1) !important;
+}
+.roadmap-node-main:hover {
+  box-shadow: 6px 6px 0px 0px rgba(0, 0, 0, 1) !important;
+}
+.roadmap-node-main h3 {
+  color: #111827 !important;
+}
+
+.roadmap-node-sub {
+  background-color: #f8fafc !important; /* bg-slate-50 / light grey */
+  color: #111827 !important;
+  border-color: #111827 !important;
+  box-shadow: 4px 4px 0px 0px rgba(0, 0, 0, 0.1) !important;
+}
+.roadmap-node-sub:hover {
+  box-shadow: 6px 6px 0px 0px rgba(0, 0, 0, 0.15) !important;
+}
+.roadmap-node-sub h3 {
+  color: #111827 !important;
+}
+
+.roadmap-node-completed {
+  background-color: #f0fdf4 !important; /* bg-green-50 */
+  color: #166534 !important; /* text-green-900 */
+  border-color: #16a34a !important; /* border-green-600 */
+  box-shadow: 4px 4px 0px 0px rgba(22, 163, 74, 1) !important;
+}
+.roadmap-node-completed:hover {
+  box-shadow: 6px 6px 0px 0px rgba(22, 163, 74, 1) !important;
+}
+.roadmap-node-completed h3 {
+  color: #166534 !important;
+}
+
+.roadmap-node-progress {
+  background-color: #fffbeb !important; /* bg-amber-50 */
+  color: #78350f !important; /* text-amber-900 */
+  border-color: #f59e0b !important; /* border-amber-500 */
+  box-shadow: 4px 4px 0px 0px rgba(245, 158, 11, 1) !important;
+}
+.roadmap-node-progress:hover {
+  box-shadow: 6px 6px 0px 0px rgba(245, 158, 11, 1) !important;
+}
+.roadmap-node-progress h3 {
+  color: #78350f !important;
+}
