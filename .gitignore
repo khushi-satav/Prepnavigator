@@ -1,0 +1,21 @@
+# Dependency directories
+node_modules/
+
+# Environment variables (CRITICAL: Do not upload these!)
+.env
+.env.local
+backend/.env
+frontend/.env
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS / IDE
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+Sample_Resume.html
+scratch_*.js
+read_resume.js

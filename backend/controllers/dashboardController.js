@@ -10,8 +10,8 @@ const callGeminiWithRetry = async (prompt, maxRetries = 3) => {
     let delay = 1000;
     for (let i = 0; i < maxRetries; i++) {
         const apiKey = getNextApiKey();
-        // Try 2.0 first, then fallback to 1.5 if i > 0
-        const model = i === 0 ? 'gemini-2.0-flash' : 'gemini-3.1-flash-lite';
+        // Try 2.5 first, then fallback to 1.5 if i > 0
+        const model = i === 0 ? 'gemini-2.5-flash' : 'gemini-3.1-flash-lite';
         const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
         
         try {

@@ -47,7 +47,7 @@ const callGeminiWithRetry = async (prompt, maxRetries = 3) => {
     let delay = 1000;
     for (let i = 0; i < maxRetries; i++) {
         const apiKey = getNextApiKey();
-        const model = i === 0 ? 'gemini-2.0-flash' : 'gemini-3.1-flash-lite';
+        const model = i === 0 ? 'gemini-2.5-flash' : 'gemini-3.1-flash-lite';
         const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
         
         try {

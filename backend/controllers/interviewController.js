@@ -4,9 +4,20 @@ const { getNextApiKey } = require('../utils/apiSelector');
 let pdfParser;
 try {
     const rawParser = require('pdf-parse');
-    pdfParser = (typeof rawParser === 'function') ? rawParser : rawParser.default;
+    if (rawParser.PDFParse) {
+        pdfParser = async (buffer) => {
+            const parser = new rawParser.PDFParse({ data: buffer });
+            const result = await parser.getText();
+            await parser.destroy();
+            return { text: result.text };
+        };
+    } else if (typeof rawParser === 'function') {
+        pdfParser = rawParser;
+    } else if (rawParser.default && typeof rawParser.default === 'function') {
+        pdfParser = rawParser.default;
+    }
 } catch (e) {
-    console.error("❌ Critical: pdf-parse module not found or failed to load.");
+    console.error("❌ Critical: pdf-parse module not found or failed to load.", e);
 }
 
 console.log("PDF Parser Loaded:", typeof pdfParser === 'function' ? "✅ YES" : "❌ NO");
@@ -16,7 +27,7 @@ const callGeminiWithRetry = async (prompt, maxRetries = 3) => {
     let delay = 1000;
     for (let i = 0; i < maxRetries; i++) {
         const apiKey = getNextApiKey();
-        const model = i === 0 ? 'gemini-2.0-flash' : 'gemini-3.1-flash-lite';
+        const model = i === 0 ? 'gemini-2.5-flash' : 'gemini-3.1-flash-lite';
         const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
         
         try {
